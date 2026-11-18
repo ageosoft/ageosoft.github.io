@@ -10,9 +10,11 @@ HTMLファイルはGoogle Sitesからエクスポートされたもので、各�
 ## Site Structure
 
 - `index.html` — トップページ（Home）
-- `BMCalc.html`, `Azimuth Map for *.html`, `Music Browser for iOS.html` — アプリ紹介ページ
-- `Privacy Policy - *.html` — 各アプリのプライバシーポリシー
-- `Contact Us.html` — お問い合わせページ
+- `azimuthmap-ios.html`, `azimuthmap-android.html`, `currency-conburger.html`, `digtune.html` — アプリ紹介ページ
+- `privacy-azimuthmap.html`, `privacy-currency-conburger.html`, `privacy-digtune.html` — 各アプリのプライバシーポリシー
+- `contact.html` — お問い合わせページ
+- **スペース入りの古いファイル（`Azimuth Map for iOS.html`、`BMCalc.html`、`Privacy Policy - *.html` など）は、新しい URL へ移るだけのページ。消さないこと。** 古い URL は、App Store Connect などのストアの設定や、アプリの中のリンクに使われている（2026-11-18 に URL からスペースをなくした）
+- 新しいページのファイル名には、スペースと大文字を使わない
 - 各ページ名と同名のディレクトリ（`Home/`, `BMCalc/` など）に画像アセットが格納されている
 - `CNAME` — カスタムドメイン設定（ageosoft.com）
 - `app-ads.txt` — Google AdMob 広告設定

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ageo Soft - Azimuth Map for Android</title>
+  <meta name="description" content="方位地図（Azimuth Map） for Android - 基準点からの方位をマップ上にカラー表示。風水の方角確認や引っ越しの方位チェックに便利なAndroidアプリです。">
+  <link rel="canonical" href="https://ageosoft.com/azimuthmap-android.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    (function() {
+      var l = localStorage.getItem("lang") || (navigator.language.startsWith("ja") ? "ja" : "en");
+      if (l === "ja") document.documentElement.classList.add("ja");
+    })();
+    function switchLang(lang) {
+      localStorage.setItem("lang", lang);
+      document.documentElement.classList.toggle("ja", lang === "ja");
+    }
+  </script>
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <input type="checkbox" id="nav-toggle" class="nav-toggle">
+      <label for="nav-toggle" class="nav-toggle-label" aria-label="Toggle navigation">
+        <span></span>
+      </label>
+      <a href="index.html" class="logo">
+        <img src="logo.jpg" alt="Ageo Soft">
+        <span>Ageo Soft</span>
+      </a>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="azimuthmap-ios.html"><span class="lang-en">Azimuth Map</span><span class="lang-ja">方位地図</span> (iOS)</a>
+        <a href="azimuthmap-android.html" class="active"><span class="lang-en">Azimuth Map</span><span class="lang-ja">方位地図</span> (Android)</a>
+        <a href="currency-conburger.html"><span class="lang-en">Currency Conburger</span><span class="lang-ja">通貨換算ツール</span></a>
+        <a href="digtune.html">Digtune (iOS)</a>
+        <a href="contact.html">Contact Us</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="app-hero fade-in">
+      <img src="Azimuth%20Map%20for%20Android/icon.jpg" alt="Azimuth Map for Android" class="app-icon">
+      <div>
+        <h1><span class="lang-en">Azimuth Map for Android</span><span class="lang-ja">方位地図 for Android</span></h1>
+        <div class="store-badges">
+          <a href="https://play.google.com/store/apps/details?id=com.ageosoft.azimuthmap_android" class="store-badge">
+            <svg viewBox="0 0 24 24"><path d="M3.18 23.49c.18.09.38.14.58.14.2 0 .41-.05.59-.15L16.53 17l-3.72-3.73L3.18 23.49zm-1.55-1.93c-.1-.24-.16-.5-.16-.78V3.22c0-.28.06-.54.16-.78L11.4 12.2 1.63 21.56zM21.4 10.36l-3.2-1.78-3.86 3.61 3.86 3.61 3.2-1.78c.56-.31.9-.86.9-1.46v-.74c0-.6-.34-1.15-.9-1.46zM5.15.51L16.53 7l-3.72 3.72L3.18.54c.43-.29.97-.31 1.39-.09l.58.06z"/></svg>
+            <div><span class="badge-label">GET IT ON</span><span class="badge-store">Google Play</span></div>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="app-description fade-in">
+      <p class="lang-en">Azimuth Map displays directional zones from a reference point with colors on a map. Useful for Feng Shui, checking auspicious directions, and more.</p>
+      <p class="lang-ja">方位地図は、基準点からの方位をマップ上にカラー表示するアプリです。風水や方角の確認などにご活用いただけます。</p>
+
+      <h2><span class="lang-en">Features</span><span class="lang-ja">機能</span></h2>
+      <ul class="lang-en">
+        <li>Display a reference point on the map based on your device's location</li>
+        <li>Search destinations by address or phone number</li>
+        <li>Save up to 10 destinations</li>
+        <li>Drag and drop to move reference point and destinations</li>
+        <li>Choose from 30&deg;/60&deg;, 45&deg;, or 12-direction display</li>
+        <li>Customize azimuth colors freely</li>
+      </ul>
+      <ul class="lang-ja">
+        <li>端末の位置情報をもとに基準点をマップ上に表示</li>
+        <li>住所・電話番号で目的地を検索</li>
+        <li>最大10件の目的地を保存可能</li>
+        <li>ドラッグ＆ドロップで基準点・目的地を移動</li>
+        <li>30&deg;/60&deg;、45&deg;、12方位表示を切り替え可能</li>
+        <li>方位の色を自由にカスタマイズ</li>
+      </ul>
+
+      <div class="disclaimer">
+        <p class="lang-en">We are not responsible for any issues arising from the use of this app. Please use at your own discretion.</p>
+        <p class="lang-ja">本アプリの使用により生じた問題について、当社は一切の責任を負いません。自己責任でご利用ください。</p>
+      </div>
+    </div>
+
+    <div class="screenshots fade-in">
+      <img src="Azimuth%20Map%20for%20Android/screenshot-1.jpg" alt="Azimuth Map for Android Screenshot 1">
+      <img src="Azimuth%20Map%20for%20Android/screenshot-2.jpg" alt="Azimuth Map for Android Screenshot 2">
+      <img src="Azimuth%20Map%20for%20Android/screenshot-3.jpg" alt="Azimuth Map for Android Screenshot 3">
+    </div>
+
+    <div class="app-links fade-in">
+      <a href="privacy-azimuthmap.html">Privacy Policy</a>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div class="footer-nav">
+        <a href="index.html">Home</a>
+        <a href="azimuthmap-ios.html"><span class="lang-en">Azimuth Map</span><span class="lang-ja">方位地図</span> (iOS)</a>
+        <a href="azimuthmap-android.html"><span class="lang-en">Azimuth Map</span><span class="lang-ja">方位地図</span> (Android)</a>
+        <a href="currency-conburger.html"><span class="lang-en">Currency Conburger</span><span class="lang-ja">通貨換算ツール</span></a>
+        <a href="digtune.html">Digtune (iOS)</a>
+        <a href="contact.html">Contact Us</a>
+      </div>
+      <div class="footer-bottom">
+        <p>Copyright &copy; Ageo Soft All Rights Reserved.</p>
+        <p class="lang-en"><a class="lang-link" onclick="switchLang('ja')">日本語</a></p>
+        <p class="lang-ja"><a class="lang-link" onclick="switchLang('en')">English</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      var observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) entry.target.classList.add('visible');
+        });
+      }, { threshold: 0.1 });
+      document.querySelectorAll('.fade-in').forEach(function(el) { observer.observe(el); });
+
+      // Lightbox
+      var lightbox = document.createElement('div');
+      lightbox.className = 'lightbox';
+      lightbox.innerHTML = '<img>';
+      document.body.appendChild(lightbox);
+      var lbImg = lightbox.querySelector('img');
+      document.querySelectorAll('.screenshots img').forEach(function(img) {
+        img.addEventListener('click', function() {
+          lbImg.src = this.src;
+          lbImg.alt = this.alt;
+          lightbox.classList.add('active');
+        });
+      });
+      lightbox.addEventListener('click', function() {
+        lightbox.classList.remove('active');
+      });
+    });
+  </script>
+</body>
+</html>
