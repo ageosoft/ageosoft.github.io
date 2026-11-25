@@ -10,6 +10,16 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;600;700&display=swap">
   <link rel="stylesheet" href="style.css">
+  <script>
+    (function() {
+      var l = localStorage.getItem("lang") || (navigator.language.startsWith("ja") ? "ja" : "en");
+      if (l === "ja") document.documentElement.classList.add("ja");
+    })();
+    function switchLang(lang) {
+      localStorage.setItem("lang", lang);
+      document.documentElement.classList.toggle("ja", lang === "ja");
+    }
+  </script>
 </head>
 <body>
   <header>
@@ -35,46 +45,106 @@
 
   <main class="container">
     <div class="privacy-content fade-in">
-      <h1>Privacy Policy — Azimuth Map</h1>
+      <h1><span class="lang-en">Privacy Policy — Azimuth Map</span><span class="lang-ja">プライバシーポリシー — 方位地図</span></h1>
 
-      <p>Ageo Soft built the Azimuth Maps app as a free app. This service is provided by Ageo Soft at no cost and is intended for use as is.</p>
+      <p class="lang-en">Ageo Soft built the Azimuth Maps app as a free app. This service is provided by Ageo Soft at no cost and is intended for use as is.</p>
+      <p class="lang-ja">Ageo Soft は、方位地図（Azimuth Map）を無料のアプリとして作りました。本サービスは Ageo Soft が無料で提供するもので、現状のままでご利用いただくことを前提としています。</p>
 
-      <p>This page explains how we collect, use, and disclose personal information when you use our service. By using Azimuth Maps, you agree to these practices.</p>
+      <p class="lang-en">This page explains how we collect, use, and disclose personal information when you use our service. By using Azimuth Maps, you agree to these practices.</p>
+      <p class="lang-ja">このページでは、本サービスをご利用いただく際の個人情報の収集、利用、開示について説明します。方位地図をご利用いただくことで、これらの取り扱いに同意したものとします。</p>
 
-      <h2>Information Collection and Use</h2>
-      <p>To provide a better experience, we may request certain personally identifiable information. This information is retained only on your device and is not collected by us directly.</p>
-      <p>The app uses third-party services that may collect information to identify you:</p>
-      <ul>
-        <li><a href="https://support.google.com/admob/answer/6128543" rel="noopener">AdMob</a></li>
+      <p class="lang-en">This policy applies to both the iOS version and the Android version of the app. Because some features differ between the two versions, each version is described separately below.</p>
+      <p class="lang-ja">このポリシーは、iOS 版と Android 版の両方に適用します。iOS 版と Android 版では機能が一部異なるため、以下ではそれぞれ分けて説明します。</p>
+
+      <h2><span class="lang-en">Information Collection and Use</span><span class="lang-ja">情報の収集と利用</span></h2>
+      <p class="lang-en">To provide a better experience, we may request certain personally identifiable information. This information is retained only on your device and is not collected by us directly. Ageo Soft does not operate any server that receives data from the app.</p>
+      <p class="lang-ja">より良い体験のために、個人を特定できる情報の入力をお願いすることがあります。この情報は端末の中だけに保存し、当社が直接集めることはありません。当社は、アプリからデータを受け取るサーバーを運用していません。</p>
+      <p class="lang-en">The app uses the following third-party services. Information sent to these services is handled under each provider's own privacy policy:</p>
+      <p class="lang-ja">アプリは、次の外部のサービスを使っています。これらのサービスに送られる情報は、各社のプライバシーポリシーに従って取り扱われます。</p>
+      <ul class="lang-en">
+        <li><a href="https://support.google.com/admob/answer/6128543" rel="noopener">Google AdMob</a> — ads (iOS and Android)</li>
+        <li><a href="https://www.apple.com/legal/privacy/" rel="noopener">Apple Maps</a> — map display and address search (iOS)</li>
+        <li><a href="https://policies.google.com/privacy" rel="noopener">Google Maps Platform</a> — map display and address search (Android)</li>
+      </ul>
+      <ul class="lang-ja">
+        <li><a href="https://support.google.com/admob/answer/6128543?hl=ja" rel="noopener">Google AdMob</a> — 広告（iOS 版・Android 版）</li>
+        <li><a href="https://www.apple.com/jp/legal/privacy/" rel="noopener">Apple のマップ</a> — 地図の表示と住所の検索（iOS 版）</li>
+        <li><a href="https://policies.google.com/privacy?hl=ja" rel="noopener">Google Maps Platform</a> — 地図の表示と住所の検索（Android 版）</li>
       </ul>
 
-      <h2>Log Data</h2>
-      <p>When you use the app, in the event of an error, we may collect log data through third-party services. This may include your device's IP address, device name, operating system version, app configuration, time and date of use, and other diagnostic information.</p>
+      <h2><span class="lang-en">iOS Version</span><span class="lang-ja">iOS 版</span></h2>
+      <p class="lang-en"><strong>Date of birth:</strong> Starting with version 3.0.0, you can register your date of birth so that the app can determine your honmei-sei (your principal star in Kyusei Kigaku, also known as Nine Star Ki). Your date of birth is stored only on your device. The app does not send it to us or to any third party, and does not sync it through iCloud. (It may be included in backups of your device; see "Information Stored on Your Device" below.) You can delete it at any time in the app's Kyusei Kigaku settings.</p>
+      <p class="lang-ja"><strong>生年月日：</strong>v3.0.0 から、九星気学の本命星を出すために、生年月日を登録できます。生年月日は端末の中だけに保存し、当社や第三者に送ることはありません。iCloud での同期もしません（端末のバックアップには含まれることがあります。下の「端末に保存する情報」を参照）。生年月日は、アプリの九星気学の設定から、いつでも削除できます。</p>
+      <p class="lang-en"><strong>Location:</strong> If you allow it, the app uses your device's location only while you are using the app, to show your current location on the map as the reference point for directions. The app does not use your location in the background. To show the place name, the coordinates of the pin (which may be your current location) are sent to Apple (see "Map display and address search" below). The app keeps a history of up to 10 place names (prefecture, city, and district, or postal code) with the date and time on your device, but does not save the coordinates. Your location is not sent to us.</p>
+      <p class="lang-ja"><strong>位置情報：</strong>許可をいただいた場合に、アプリの使用中だけ、端末の位置情報を使います。現在地を方位の基準点として地図に表示するためです。バックグラウンドでは使いません。地名を表示するため、ピンの座標（現在地の場合もあります）を Apple に送ります（下の「地図の表示と住所の検索」を参照）。端末には、地名（都道府県・市区町村・町域、または郵便番号）と日時を、現在地の履歴として最大10件保存します。座標は保存しません。位置情報を当社に送ることはありません。</p>
+      <p class="lang-en"><strong>Map display and address search:</strong> The map is provided by Apple Maps. When you search for an address, the text you enter is sent to Apple to find the location. When a pin is placed or moved, its coordinates are sent to Apple to look up the place name. Your search history (up to 10 entries of the text you entered, with the date and time) is stored only on your device.</p>
+      <p class="lang-ja"><strong>地図の表示と住所の検索：</strong>地図は Apple のマップを使っています。住所で検索すると、場所を調べるために、入力した文字を Apple に送ります。ピンを置いたときや動かしたときは、地名を調べるために、その座標を Apple に送ります。検索の履歴（入力した文字と日時、最大10件）は、端末の中だけに保存します。</p>
+      <p class="lang-en"><strong>Daily morning notification:</strong> If you turn on the daily morning notification, the notifications are created and scheduled on your device. They are not sent from a server. The notification text includes your honmei-sei, which may be shown on the lock screen depending on your notification preview settings.</p>
+      <p class="lang-ja"><strong>毎朝の通知：</strong>毎朝の通知をオンにした場合、通知は端末の中で作り、端末の中で予約します。サーバーから送るものではありません。通知の文には本命星が入ります。通知のプレビューの設定によっては、ロック画面に表示されます。</p>
+      <p class="lang-en"><strong>Ads and tracking:</strong> The app shows ads using Google AdMob. Starting with version 2.2.1, the app asks for your permission to track through App Tracking Transparency (ATT). If you allow tracking, Google AdMob uses your device's advertising identifier (IDFA) to show ads. If you do not allow tracking, the advertising identifier is not used, and ads are still shown. You can change this choice at any time in the iOS Settings app (Privacy &amp; Security &gt; Tracking).</p>
+      <p class="lang-ja"><strong>広告とトラッキング：</strong>広告は Google AdMob で表示しています。v2.2.1 から、App Tracking Transparency（ATT）で、トラッキングの許可をお願いしています。許可した場合は、広告を表示するために、Google AdMob が端末の広告識別子（IDFA）を使います。許可しない場合は、広告識別子を使いません（広告は表示されます）。この選択は、iOS の「設定」アプリの「プライバシーとセキュリティ」＞「トラッキング」で、いつでも変えられます。</p>
 
-      <h2>Third-Party Service Providers</h2>
-      <p>We may engage third-party companies and individuals for the following purposes:</p>
-      <ul>
+      <h2><span class="lang-en">Android Version</span><span class="lang-ja">Android 版</span></h2>
+      <p class="lang-en">The Android version does not include the Kyusei Kigaku features or the daily morning notification, and does not ask for your date of birth.</p>
+      <p class="lang-ja">Android 版には、九星気学の機能と毎朝の通知はなく、生年月日の入力もありません。</p>
+      <p class="lang-en"><strong>Location:</strong> If you allow it, the app uses your device's location only while you are using the app, to place the reference point on the map and to calculate the distance to places you search for. The app does not use your location in the background. To show the address, the coordinates are passed to the geocoding service of your Android device. The app keeps a history of up to 10 locations (address, coordinates, and date and time) on your device. Your location is not sent to us.</p>
+      <p class="lang-ja"><strong>位置情報：</strong>許可をいただいた場合に、アプリの使用中だけ、端末の位置情報を使います。基準点を地図に置くためと、検索した場所までの距離を出すためです。バックグラウンドでは使いません。住所を表示するため、座標を Android 端末のジオコーダー（住所と座標を変換する機能）に渡します。端末には、住所・座標・日時を、現在地の履歴として最大10件保存します。位置情報を当社に送ることはありません。</p>
+      <p class="lang-en"><strong>Map display and address search:</strong> The map is provided by Google Maps. When you type in the search box, the text you enter is sent to Google (Google Places API) to suggest places, and the address is passed to the geocoding service of your Android device to find the location. Your current location is not sent with the search text. Your search history (up to 10 entries of addresses, notes, and coordinates) is stored on your device.</p>
+      <p class="lang-ja"><strong>地図の表示と住所の検索：</strong>地図は Google マップを使っています。検索欄に文字を入力すると、候補を出すために、入力した文字を Google（Google Places API）に送ります。また、場所を調べるために、その住所を Android 端末のジオコーダーに渡します。検索の文字といっしょに現在地を送ることはありません。検索の履歴（住所・メモ・座標、最大10件）は、端末に保存します。</p>
+      <p class="lang-en"><strong>Ads:</strong> The app shows ads using Google AdMob. Google AdMob uses your device's advertising ID to show ads. You can reset or delete your advertising ID in your device's settings (where this setting is depends on your device, for example Settings &gt; Privacy &gt; Ads, or Settings &gt; Google &gt; Ads).</p>
+      <p class="lang-ja"><strong>広告：</strong>広告は Google AdMob で表示しています。広告を表示するために、Google AdMob が端末の広告 ID を使います。広告 ID は、端末の設定でリセットまたは削除できます（設定の場所は端末によって異なります。例:「設定」＞「プライバシー」＞「広告」、「設定」＞「Google」＞「広告」）。</p>
+
+      <h2><span class="lang-en">Information Collected by Google AdMob</span><span class="lang-ja">Google AdMob が集める情報</span></h2>
+      <p class="lang-en">To show and measure ads, Google AdMob may collect information such as your device's advertising identifier (on iOS, only if you allow tracking), approximate location (for example, estimated from your IP address), information about the ads you see and how you interact with the app and ads, and diagnostic information such as crash and performance data. For details, see <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">How Google uses information from sites or apps that use our services</a>.</p>
+      <p class="lang-ja">広告を表示し、その効果を測るために、Google AdMob は、端末の広告識別子（iOS 版では、トラッキングを許可した場合だけ）、おおよその位置（IP アドレスから推定したものなど）、表示した広告やアプリと広告の操作の情報、クラッシュやパフォーマンスなどの診断の情報を集めることがあります。詳しくは、<a href="https://policies.google.com/technologies/partner-sites?hl=ja" rel="noopener">Google のサービスを使用するサイトやアプリから収集した情報の Google による使用</a>をご覧ください。</p>
+
+      <h2><span class="lang-en">Diagnostic Data</span><span class="lang-ja">診断の情報</span></h2>
+      <p class="lang-en">The app does not include any crash reporting or analytics tools of its own. If you have chosen to share analytics or diagnostic data with app developers in your device settings, Apple (iOS) or Google (Android) may provide us with crash reports. Google AdMob may also collect diagnostic information, as described above.</p>
+      <p class="lang-ja">アプリには、当社のためのクラッシュの報告や利用状況の分析の仕組みは入っていません。端末の設定で、アプリの開発者と解析データを共有するようにしている場合は、Apple（iOS 版）や Google（Android 版）から、クラッシュの報告が当社に届くことがあります。また、上に書いたとおり、Google AdMob が診断の情報を集めることがあります。</p>
+
+      <h2><span class="lang-en">Information Stored on Your Device</span><span class="lang-ja">端末に保存する情報</span></h2>
+      <p class="lang-en">The histories, settings, and (on iOS) date of birth described above are stored on your device and are deleted when you delete the app. They may be included in backups of your device: on iOS, in device backups such as iCloud Backup; on Android, in Android's automatic backup to your Google account if backup is turned on. We cannot access these backups.</p>
+      <p class="lang-ja">上に書いた履歴や設定、生年月日（iOS 版）は端末に保存し、アプリを削除すると消えます。これらは、端末のバックアップに含まれることがあります（iOS 版では iCloud バックアップなど。Android 版では、バックアップがオンの場合に、お使いの Google アカウントへの Android の自動バックアップ）。当社がこれらのバックアップを見ることはできません。</p>
+
+      <h2><span class="lang-en">Third-Party Service Providers</span><span class="lang-ja">外部の事業者</span></h2>
+      <p class="lang-en">We may engage third-party companies and individuals for the following purposes:</p>
+      <p class="lang-ja">当社は、次の目的のために、外部の企業や個人に業務を任せることがあります。</p>
+      <ul class="lang-en">
         <li>To facilitate our service</li>
         <li>To provide the service on our behalf</li>
         <li>To perform service-related tasks</li>
         <li>To help analyze how the service is used</li>
       </ul>
-      <p>These third parties may have access to your personal information solely to perform tasks on our behalf and are obligated not to disclose or use it for other purposes.</p>
+      <ul class="lang-ja">
+        <li>本サービスを円滑に提供するため</li>
+        <li>当社に代わって本サービスを提供するため</li>
+        <li>本サービスに関する作業を行うため</li>
+        <li>本サービスの利用状況の分析を手伝ってもらうため</li>
+      </ul>
+      <p class="lang-en">These third parties may have access to your personal information solely to perform tasks on our behalf and are obligated not to disclose or use it for other purposes.</p>
+      <p class="lang-ja">これらの第三者は、当社に代わって作業を行うためだけに個人情報にアクセスすることがあり、それ以外の目的で開示したり使ったりしない義務を負います。</p>
 
-      <h2>Security</h2>
-      <p>We strive to protect your personal information using commercially acceptable methods. However, no method of transmission over the internet or electronic storage is 100% secure, and we cannot guarantee absolute security.</p>
+      <h2><span class="lang-en">Security</span><span class="lang-ja">セキュリティ</span></h2>
+      <p class="lang-en">We strive to protect your personal information using commercially acceptable methods. However, no method of transmission over the internet or electronic storage is 100% secure, and we cannot guarantee absolute security.</p>
+      <p class="lang-ja">当社は、商業的に受け入れられている方法で個人情報を守るよう努めます。ただし、インターネットでの送信や電子的な保存の方法に、100% 安全なものはありません。完全な安全を保証することはできません。</p>
 
-      <h2>Links to Other Sites</h2>
-      <p>This service may contain links to external sites not operated by us. We strongly advise you to review the privacy policies of any third-party sites you visit. We have no control over and assume no responsibility for their content or practices.</p>
+      <h2><span class="lang-en">Links to Other Sites</span><span class="lang-ja">他のサイトへのリンク</span></h2>
+      <p class="lang-en">This service may contain links to external sites not operated by us. We strongly advise you to review the privacy policies of any third-party sites you visit. We have no control over and assume no responsibility for their content or practices.</p>
+      <p class="lang-ja">本サービスには、当社が運営していない外部のサイトへのリンクが含まれることがあります。訪れたサイトのプライバシーポリシーをご確認ください。当社は、外部のサイトの内容や取り扱いを管理しておらず、責任を負いません。</p>
 
-      <h2>Children's Privacy</h2>
-      <p>This service does not address anyone under the age of 13. We do not knowingly collect personal information from children under 13. If we discover that a child under 13 has provided personal information, we will delete it immediately. If you are a parent or guardian and believe your child has provided us with personal information, please contact us.</p>
+      <h2><span class="lang-en">Children's Privacy</span><span class="lang-ja">子どものプライバシー</span></h2>
+      <p class="lang-en">This service does not address anyone under the age of 13. We do not knowingly collect personal information from children under 13. If we discover that a child under 13 has provided personal information, we will delete it immediately. If you are a parent or guardian and believe your child has provided us with personal information, please contact us.</p>
+      <p class="lang-ja">本サービスは、13歳未満の方を対象としていません。当社が、13歳未満の子どもから個人情報を意図して集めることはありません。13歳未満の子どもが個人情報を提供したことがわかった場合は、すぐに削除します。保護者の方で、お子さまが個人情報を提供したと思われる場合は、ご連絡ください。</p>
 
-      <h2>Changes to This Privacy Policy</h2>
-      <p>We may update this privacy policy from time to time. Please review this page periodically for any changes. Updates will be posted on this page.</p>
+      <h2><span class="lang-en">Changes to This Privacy Policy</span><span class="lang-ja">このプライバシーポリシーの変更</span></h2>
+      <p class="lang-en">We may update this privacy policy from time to time. Please review this page periodically for any changes. Updates will be posted on this page.</p>
+      <p class="lang-ja">このプライバシーポリシーは、必要に応じて改訂することがあります。変更がないか、定期的にこのページをご確認ください。改訂した内容は、このページに掲載します。</p>
+      <p class="effective-date lang-en">Last updated: November 2026</p>
+      <p class="effective-date lang-ja">最終更新：2026年11月</p>
 
-      <h2>Contact Us</h2>
-      <p>If you have any questions about this privacy policy, please contact us at <a href="mailto:ageosoft@gmail.com">ageosoft@gmail.com</a>.</p>
+      <h2><span class="lang-en">Contact Us</span><span class="lang-ja">お問い合わせ</span></h2>
+      <p class="lang-en">If you have any questions about this privacy policy, please contact us at <a href="mailto:ageosoft@gmail.com">ageosoft@gmail.com</a>.</p>
+      <p class="lang-ja">このプライバシーポリシーについてのご質問は、<a href="mailto:ageosoft@gmail.com">ageosoft@gmail.com</a> までご連絡ください。</p>
     </div>
   </main>
 
@@ -90,6 +160,8 @@
       </div>
       <div class="footer-bottom">
         <p>Copyright &copy; Ageo Soft All Rights Reserved.</p>
+        <p class="lang-en"><a class="lang-link" onclick="switchLang('ja')">日本語</a></p>
+        <p class="lang-ja"><a class="lang-link" onclick="switchLang('en')">English</a></p>
       </div>
     </div>
   </footer>
