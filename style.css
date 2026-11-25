@@ -350,6 +350,10 @@ main { flex: 1; padding: 4rem 0 6rem; }
 }
 
 /* ========== Contact Page ========== */
+.contact-email {
+  text-align: center;
+  margin: -1.5rem 0 1.5rem;
+}
 .contact-form {
   width: 100%;
   min-height: 800px;
