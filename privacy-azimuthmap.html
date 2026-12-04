@@ -85,12 +85,14 @@
       <p class="lang-ja"><strong>広告とトラッキング：</strong>広告は Google AdMob で表示しています。v2.2.1 から、App Tracking Transparency（ATT）で、トラッキングの許可をお願いしています。許可した場合は、広告を表示するために、Google AdMob が端末の広告識別子（IDFA）を使います。許可しない場合は、広告識別子を使いません（広告は表示されます）。この選択は、iOS の「設定」アプリの「プライバシーとセキュリティ」＞「トラッキング」で、いつでも変えられます。</p>
 
       <h2><span class="lang-en">Android Version</span><span class="lang-ja">Android 版</span></h2>
-      <p class="lang-en">The Android version does not include the Kyusei Kigaku features or the daily morning notification, and does not ask for your date of birth.</p>
-      <p class="lang-ja">Android 版には、九星気学の機能と毎朝の通知はなく、生年月日の入力もありません。</p>
+      <p class="lang-en"><strong>Date of birth:</strong> Starting with version 3.0.0, you can register your date of birth so that the app can determine your honmei-sei (your principal star in Kyusei Kigaku, also known as Nine Star Ki). Your date of birth is stored only on your device. The app does not send it to us or to any third party. (It may be included in Android's automatic backup to your Google account; see "Information Stored on Your Device" below.) You can delete it at any time in the app's Kyusei Kigaku settings.</p>
+      <p class="lang-ja"><strong>生年月日：</strong>v3.0.0 から、九星気学の本命星を出すために、生年月日を登録できます。生年月日は端末の中だけに保存し、当社や第三者に送ることはありません（お使いの Google アカウントへの Android の自動バックアップには含まれることがあります。下の「端末に保存する情報」を参照）。生年月日は、アプリの九星気学の設定から、いつでも削除できます。</p>
       <p class="lang-en"><strong>Location:</strong> If you allow it, the app uses your device's location only while you are using the app, to place the reference point on the map and to calculate the distance to places you search for. The app does not use your location in the background. To show the address, the coordinates are passed to the geocoding service of your Android device. The app keeps a history of up to 10 locations (address, coordinates, and date and time) on your device. Your location is not sent to us.</p>
       <p class="lang-ja"><strong>位置情報：</strong>許可をいただいた場合に、アプリの使用中だけ、端末の位置情報を使います。基準点を地図に置くためと、検索した場所までの距離を出すためです。バックグラウンドでは使いません。住所を表示するため、座標を Android 端末のジオコーダー（住所と座標を変換する機能）に渡します。端末には、住所・座標・日時を、現在地の履歴として最大10件保存します。位置情報を当社に送ることはありません。</p>
       <p class="lang-en"><strong>Map display and address search:</strong> The map is provided by Google Maps. When you type in the search box, the text you enter is sent to Google (Google Places API) to suggest places, and the address is passed to the geocoding service of your Android device to find the location. Your current location is not sent with the search text. Your search history (up to 10 entries of addresses, notes, and coordinates) is stored on your device.</p>
       <p class="lang-ja"><strong>地図の表示と住所の検索：</strong>地図は Google マップを使っています。検索欄に文字を入力すると、候補を出すために、入力した文字を Google（Google Places API）に送ります。また、場所を調べるために、その住所を Android 端末のジオコーダーに渡します。検索の文字といっしょに現在地を送ることはありません。検索の履歴（住所・メモ・座標、最大10件）は、端末に保存します。</p>
+      <p class="lang-en"><strong>Daily morning notification:</strong> Starting with version 3.0.0, if you turn on the daily morning notification, the notifications are created and scheduled on your device. They are not sent from a server. The notification text includes your honmei-sei, which may be shown on the lock screen depending on your notification settings.</p>
+      <p class="lang-ja"><strong>毎朝の通知：</strong>v3.0.0 から、毎朝の通知をオンにした場合、通知は端末の中で作り、端末の中で予約します。サーバーから送るものではありません。通知の文には本命星が入ります。通知の設定によっては、ロック画面に表示されます。</p>
       <p class="lang-en"><strong>Ads:</strong> The app shows ads using Google AdMob. Google AdMob uses your device's advertising ID to show ads. You can reset or delete your advertising ID in your device's settings (where this setting is depends on your device, for example Settings &gt; Privacy &gt; Ads, or Settings &gt; Google &gt; Ads).</p>
       <p class="lang-ja"><strong>広告：</strong>広告は Google AdMob で表示しています。広告を表示するために、Google AdMob が端末の広告 ID を使います。広告 ID は、端末の設定でリセットまたは削除できます（設定の場所は端末によって異なります。例:「設定」＞「プライバシー」＞「広告」、「設定」＞「Google」＞「広告」）。</p>
 
@@ -103,8 +105,8 @@
       <p class="lang-ja">アプリには、当社のためのクラッシュの報告や利用状況の分析の仕組みは入っていません。端末の設定で、アプリの開発者と解析データを共有するようにしている場合は、Apple（iOS 版）や Google（Android 版）から、クラッシュの報告が当社に届くことがあります。また、上に書いたとおり、Google AdMob が診断の情報を集めることがあります。</p>
 
       <h2><span class="lang-en">Information Stored on Your Device</span><span class="lang-ja">端末に保存する情報</span></h2>
-      <p class="lang-en">The histories, settings, and (on iOS) date of birth described above are stored on your device and are deleted when you delete the app. They may be included in backups of your device: on iOS, in device backups such as iCloud Backup; on Android, in Android's automatic backup to your Google account if backup is turned on. We cannot access these backups.</p>
-      <p class="lang-ja">上に書いた履歴や設定、生年月日（iOS 版）は端末に保存し、アプリを削除すると消えます。これらは、端末のバックアップに含まれることがあります（iOS 版では iCloud バックアップなど。Android 版では、バックアップがオンの場合に、お使いの Google アカウントへの Android の自動バックアップ）。当社がこれらのバックアップを見ることはできません。</p>
+      <p class="lang-en">The histories, settings, and date of birth (on iOS, and on Android starting with version 3.0.0) described above are stored on your device and are deleted when you delete the app. They may be included in backups of your device: on iOS, in device backups such as iCloud Backup; on Android, in Android's automatic backup to your Google account if backup is turned on. We cannot access these backups.</p>
+      <p class="lang-ja">上に書いた履歴や設定、生年月日（iOS 版と、Android 版の v3.0.0 から）は端末に保存し、アプリを削除すると消えます。これらは、端末のバックアップに含まれることがあります（iOS 版では iCloud バックアップなど。Android 版では、バックアップがオンの場合に、お使いの Google アカウントへの Android の自動バックアップ）。当社がこれらのバックアップを見ることはできません。</p>
 
       <h2><span class="lang-en">Third-Party Service Providers</span><span class="lang-ja">外部の事業者</span></h2>
       <p class="lang-en">We may engage third-party companies and individuals for the following purposes:</p>
@@ -139,8 +141,8 @@
       <h2><span class="lang-en">Changes to This Privacy Policy</span><span class="lang-ja">このプライバシーポリシーの変更</span></h2>
       <p class="lang-en">We may update this privacy policy from time to time. Please review this page periodically for any changes. Updates will be posted on this page.</p>
       <p class="lang-ja">このプライバシーポリシーは、必要に応じて改訂することがあります。変更がないか、定期的にこのページをご確認ください。改訂した内容は、このページに掲載します。</p>
-      <p class="effective-date lang-en">Last updated: November 2026</p>
-      <p class="effective-date lang-ja">最終更新：2026年11月</p>
+      <p class="effective-date lang-en">Last updated: December 2026</p>
+      <p class="effective-date lang-ja">最終更新：2026年12月</p>
 
       <h2><span class="lang-en">Contact Us</span><span class="lang-ja">お問い合わせ</span></h2>
       <p class="lang-en">If you have any questions about this privacy policy, please contact us at <a href="mailto:ageosoft@gmail.com">ageosoft@gmail.com</a>.</p>
