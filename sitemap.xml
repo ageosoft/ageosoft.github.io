@@ -36,4 +36,12 @@
     <loc>https://ageosoft.com/privacy-digtune.html</loc>
     <priority>0.3</priority>
   </url>
+  <url>
+    <loc>https://ageosoft.com/terms-azimuthmap.html</loc>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://ageosoft.com/terms-currency-conburger.html</loc>
+    <priority>0.3</priority>
+  </url>
 </urlset>
