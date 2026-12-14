@@ -357,12 +357,14 @@ main.container { width: 100%; }
   margin: -1.5rem 0 1.5rem;
 }
 /* Google フォームは枠の幅の 90% で出る。712px の枠でフォームが 640px になる。
-   高さは、［送信］と Google の帯まで枠の中に入る値（PC でフォームは 929px） */
+   高さは、［送信］と Google の帯まで枠の中に入る値（PC でフォームは 929px）。
+   Google にログインしている人は、フォームの頭にアカウントの行が出て高くなるので、
+   ログインしていないときに測った長さに 120px ほど足してある */
 .contact-form {
   display: block;
   width: 100%;
   max-width: 712px;
-  height: 970px;
+  height: 1050px;
   margin: 0 auto;
   border: none;
   border-radius: 16px;
@@ -603,7 +605,7 @@ footer {
   .privacy-content { padding: 1.5rem; }
 
   /* Contact（画面の幅 481px のとき、フォームは 999px） */
-  .contact-form { height: 1040px; }
+  .contact-form { height: 1120px; }
 }
 
 @media (max-width: 480px) {
@@ -611,5 +613,5 @@ footer {
   .store-badges { flex-direction: column; align-items: center; }
 
   /* Contact（画面の幅 390px のとき、フォームは 1021px。360px のときは 1079px） */
-  .contact-form { height: 1120px; }
+  .contact-form { height: 1200px; }
 }
