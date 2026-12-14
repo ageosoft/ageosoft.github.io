@@ -148,6 +148,8 @@ nav a.active {
 
 /* ========== Main ========== */
 main { flex: 1; padding: 4rem 0 6rem; }
+/* body が縦の flex なので、幅を決めないと main が中身の幅まで縮む */
+main.container { width: 100%; }
 
 /* ========== Home: App Grid ========== */
 .page-heading {
@@ -354,9 +356,14 @@ main { flex: 1; padding: 4rem 0 6rem; }
   text-align: center;
   margin: -1.5rem 0 1.5rem;
 }
+/* Google フォームは枠の幅の 90% で出る。712px の枠でフォームが 640px になる。
+   高さは、［送信］と Google の帯まで枠の中に入る値（PC でフォームは 929px） */
 .contact-form {
+  display: block;
   width: 100%;
-  min-height: 800px;
+  max-width: 712px;
+  height: 970px;
+  margin: 0 auto;
   border: none;
   border-radius: 16px;
   background: #fff;
@@ -594,9 +601,15 @@ footer {
 
   /* Privacy */
   .privacy-content { padding: 1.5rem; }
+
+  /* Contact（画面の幅 481px のとき、フォームは 999px） */
+  .contact-form { height: 1040px; }
 }
 
 @media (max-width: 480px) {
   .app-grid { grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
   .store-badges { flex-direction: column; align-items: center; }
+
+  /* Contact（画面の幅 390px のとき、フォームは 1021px。360px のときは 1079px） */
+  .contact-form { height: 1120px; }
 }
