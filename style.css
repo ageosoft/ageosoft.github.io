@@ -243,6 +243,9 @@ main.container { width: 100%; }
   margin: 0.5rem 0 0.75rem 1.5rem;
 }
 .app-description ul li { margin-bottom: 0.4rem; }
+.app-description ol { margin: 0.5rem 0 0.75rem 1.5rem; }
+.app-description ol li { margin-bottom: 0.4rem; }
+.app-description h3 { font-size: 1rem; color: #1a4f7a; margin: 1rem 0 0.3rem; }
 
 .app-links { margin-bottom: 2rem; }
 .app-links a {
