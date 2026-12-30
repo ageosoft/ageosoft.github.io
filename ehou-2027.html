@@ -28,6 +28,17 @@
     }
   </script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "2027年の恵方はどっちですか？", "acceptedAnswer": {"@type": "Answer", "text": "2027年（令和9年）の恵方は「北北西やや北」です。方位の角度では、真北から時計回りに345度（真北から西へ15度）の向きです。"}}, {"@type": "Question", "name": "2027年の節分はいつですか？", "acceptedAnswer": {"@type": "Answer", "text": "2027年の節分は2月3日（水）です。翌日の2月4日（木）が立春です。"}}, {"@type": "Question", "name": "恵方は毎年変わりますか？", "acceptedAnswer": {"@type": "Answer", "text": "変わります。ただし恵方は4つの方角しかなく、その年の十干（じっかん）で決まります。2027年は丁（ひのと）の年なので、北北西やや北です。"}}, {"@type": "Question", "name": "自宅から見た恵方は、どうやって調べますか？", "acceptedAnswer": {"@type": "Answer", "text": "スマホの方位磁石でも向きは分かりますが、家の中では金属や家電の影響で狂うことがあります。地図の上に恵方の線を引くと、恵方の先にある建物や駅が分かり、それを目印にして向きを決められます。アプリ「方位地図」は、今いる場所や自宅のあたりから見た恵方を、地図に線と三角形で表示します。"}}]}</script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <style>
+    .ehou-form { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.75rem 0 0.25rem; }
+    .ehou-form input { flex: 1 1 14rem; min-width: 0; padding: 0.6rem 0.75rem; font-size: 1rem; border: 1px solid #c5d3e0; border-radius: 8px; }
+    .ehou-form button { padding: 0.6rem 1rem; font-size: 0.95rem; border: 0; border-radius: 8px; background: #1a4f7a; color: #fff; cursor: pointer; }
+    .ehou-form button[type="button"] { background: #e8f0fe; color: #1a4f7a; }
+    .ehou-msg { min-height: 1.4em; font-size: 0.9rem; color: #a33; margin: 0.25rem 0; }
+    .ehou-map { height: 420px; border-radius: 12px; border: 1px solid rgba(0,0,0,0.1); z-index: 0; }
+    .ehou-note { font-size: 0.8rem; color: #667; margin-top: 0.5rem; }
+    .ehou-center { width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: #2a9d3a; border: 2px solid #fff; box-shadow: 0 0 3px rgba(0,0,0,0.5); }
+  </style>
 </head>
 <body>
   <header>
@@ -71,6 +82,20 @@
     <div class="app-description fade-in">
       <p>2027年（令和9年）の恵方は、<strong>北北西やや北</strong>です。節分は<strong>2月3日（水）</strong>。恵方巻きは、この方角を向いて食べます。</p>
       <p>このページでは、2027年の恵方と、<strong>自宅から見てどちらが恵方なのかを地図で調べる方法</strong>をまとめました。</p>
+
+      <h2>地図で調べる（このページで、いますぐ）</h2>
+      <p>住所を入れるか、地図を動かしてください。<strong>金色の線が、2027年の恵方（北北西やや北）</strong>です。線の先にある駅や建物が、目印になります。</p>
+      <div class="ehou-tool">
+        <form id="ehou-form" class="ehou-form">
+          <input id="ehou-q" type="search" placeholder="住所や駅の名前（例: 埼玉県上尾市）" aria-label="住所や駅の名前">
+          <button type="submit">調べる</button>
+          <button type="button" id="ehou-here">今いる場所</button>
+        </form>
+        <p id="ehou-msg" class="ehou-msg" role="status"></p>
+        <div id="ehou-map" class="ehou-map"></div>
+        <p class="ehou-note">地図の真ん中から見た恵方を表示しています。金色の線が恵方の真ん中（345度）、うすい三角形が恵方の範囲（15度の幅）です。地図: 国土地理院。住所の検索: 国土地理院の検索サービス。入れた住所や位置は、このサイトには保存しません。</p>
+      </div>
+      <p>アプリ「方位地図」なら、恵方に加えて、<strong>毎日変わる吉方位と凶方位</strong>も、同じように地図で見られます。</p>
 
       <h2>2027年の恵方と節分</h2>
       <ul>
@@ -184,6 +209,66 @@
         lightbox.classList.remove('active');
       });
     });
+  </script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script>
+  (function () {
+    if (!window.L) { document.getElementById('ehou-msg').textContent = '地図を読み込めませんでした。時間をおいて、もう一度開いてください。'; return; }
+    var EHO = 345, HALF = 7.5, KM = 400;
+    var msg = document.getElementById('ehou-msg');
+    var map = L.map('ehou-map', { scrollWheelZoom: false }).setView([35.6586, 139.7454], 13);
+    L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png', {
+      maxZoom: 18, minZoom: 5,
+      attribution: '<a href="https://maps.gsi.go.jp/development/ichiran.html">国土地理院</a>'
+    }).addTo(map);
+    function dest(c, deg, km) {
+      var R = 6371, d = km / R, b = deg * Math.PI / 180;
+      var la = c.lat * Math.PI / 180, lo = c.lng * Math.PI / 180;
+      var la2 = Math.asin(Math.sin(la) * Math.cos(d) + Math.cos(la) * Math.sin(d) * Math.cos(b));
+      var lo2 = lo + Math.atan2(Math.sin(b) * Math.sin(d) * Math.cos(la), Math.cos(d) - Math.sin(la) * Math.sin(la2));
+      return [la2 * 180 / Math.PI, lo2 * 180 / Math.PI];
+    }
+    function path(c, deg) {
+      var p = [[c.lat, c.lng]];
+      for (var k = 20; k <= KM; k += 20) p.push(dest(c, deg, k));
+      return p;
+    }
+    var wedge = L.polygon([], { color: '#d9a621', weight: 0, fillColor: '#d9a621', fillOpacity: 0.22, interactive: false }).addTo(map);
+    var line = L.polyline([], { color: '#d9a621', weight: 4, interactive: false }).addTo(map);
+    var dot = L.marker(map.getCenter(), { icon: L.divIcon({ className: '', html: '<div class="ehou-center"></div>' }), interactive: false }).addTo(map);
+    function draw() {
+      var c = map.getCenter();
+      line.setLatLngs(path(c, EHO));
+      wedge.setLatLngs(path(c, EHO - HALF).concat(path(c, EHO + HALF).reverse()));
+      dot.setLatLng(c);
+    }
+    map.on('move', draw);
+    draw();
+    function track(name) { if (window.gtag) gtag('event', name); }
+    document.getElementById('ehou-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var q = document.getElementById('ehou-q').value.trim();
+      if (!q) return;
+      msg.textContent = '';
+      fetch('https://msearch.gsi.go.jp/address-search/AddressSearch?q=' + encodeURIComponent(q))
+        .then(function (r) { return r.json(); })
+        .then(function (list) {
+          if (!list || !list.length) { msg.textContent = '見つかりませんでした。市区町村から入れてみてください。'; return; }
+          var g = list[0].geometry.coordinates;
+          map.setView([g[1], g[0]], 14);
+          track('ehou_search');
+        })
+        .catch(function () { msg.textContent = '検索できませんでした。地図を動かして、自宅のあたりを真ん中にしてください。'; });
+    });
+    document.getElementById('ehou-here').addEventListener('click', function () {
+      if (!navigator.geolocation) { msg.textContent = 'この端末では、今いる場所を使えません。'; return; }
+      msg.textContent = '';
+      navigator.geolocation.getCurrentPosition(function (p) {
+        map.setView([p.coords.latitude, p.coords.longitude], 15);
+        track('ehou_here');
+      }, function () { msg.textContent = '今いる場所を取れませんでした。住所を入れるか、地図を動かしてください。'; });
+    });
+  })();
   </script>
 </body>
 </html>
